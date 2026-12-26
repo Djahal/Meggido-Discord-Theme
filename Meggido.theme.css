@@ -148,9 +148,6 @@ mask: linear-gradient(45deg, #000, transparent);
    /*  font-weight: 600; */
 
 }
-.tooltipContent_ZDdyhE {
-    align-items: center;
-}
 .textContent_xlDuA- .body-sm\/normal_RAOoio { /* (Clique pour en savoir plus) Emoji */
     color:rgba(255, 255, 255, 0.85) !important;
 }
@@ -210,6 +207,26 @@ mask: linear-gradient(45deg, #000, transparent);
 /* I'M PRETTY SURE I'M NOT THE ONLY ONE TO FOLLOW THE TEXT I'M READING AND DISCORD MADE THE BUTTONS GO TOO FAR DOWN ON THE TEXT */
 [id^=message-accessories] + [class^=buttonContainer] > [class^=buttons] {
     top: -32px !important; 
+}
+
+/* ZOOM AVATAR ON HOVER */
+
+.avatarDecoration_2i8Bfm {
+    transition: 500ms;
+}
+.avatar_2i8Bfm {
+    transition: 500ms;
+
+    &:hover {
+        width: 80px;
+        height: 80px;
+        z-index: 2;
+        box-shadow: 0 0 5px 2px gold;
+
+        & + .avatarDecoration_2i8Bfm {
+            opacity: 0;
+        }
+    }
 }
 
 #app-mount .messageListItem_SY_P2T { /* Couleur des messages HOVER et clic droit */
@@ -562,20 +579,36 @@ mask: linear-gradient(45deg, #000, transparent);
     border-radius: 5px;
 }
 
-/* ???? */
+/* APPLI */
 
-#app-mount .buttonContainer_e6e74f .button_e6e74f { /* APP BUTTON*/
+#app-mount .buttonContainer_s8hOwn .button_s8hOwn { /* APP BUTTON*/
     box-shadow: /* horizontal */0  /* Vertical */0  /* Blur */4px  /* Radius */1px rgba(255, 255, 255, 0.5);
 }
-#app-mount .buttonContainer_e6e74f .button_e6e74f:hover { /* APP BUTTON HOVER */
+#app-mount .buttonContainer_s8hOwn .button_s8hOwn:hover { /* APP BUTTON HOVER */
     background: var(--notif-50);
     box-shadow: /* horizontal */0  /* Vertical */0  /* Blur */4px  /* Radius */1px rgba(88, 233, 4);
 }
-#app-mount .buttonContainer_e6e74f .button_e6e74f.buttonActive_e6e74f { /* APP BUTTON ACTIVE */
+#app-mount .buttonContainer_s8hOwn .button_s8hOwn.buttonActive_s8hOwn { /* APP BUTTON ACTIVE */
     background: var(--notif);
     box-shadow: /* horizontal */0  /* Vertical */0  /* Blur */4px  /* Radius */2px rgb(88, 233, 4);
 }
+.contentWrapper_Z0Mo0M {
+    background: var(--reactions-idle-70); /* BG */
 
+    & .container_LekV6N {
+        background: var(--foreground);
+        box-shadow: /* horizontal */0  /* Vertical */0  /* Blur */0px  /* Radius */1px rgba(255, 217, 0, 0.5);
+
+        &:hover {
+            background: var(--notif);
+
+            & .body-sm\/normal_RAOoio {
+                color: white !important;
+                text-shadow: 0 0 1px rgba(252, 248, 4);
+            }
+        }
+    }
+}
 
 /* BLOCKS - SONDAGES */
 
@@ -591,13 +624,20 @@ mask: linear-gradient(45deg, #000, transparent);
     border-radius: 8px; */
     box-shadow: /* horizontal */0  /* Vertical */0  /* Blur */6px  /* Radius */3px rgb(88, 233, 4, 0.7);
 }
-.embedFull_XyW1ZT { /* Cadre des liens vidéos par exemple */
-    background: var(--reactions-idle);
-    border-top: 1px solid rgba(255, 217, 0, 0.3);;
-    border-right: 1px solid rgba(255, 217, 0, 0.3);;
-    border-bottom: 1px solid rgba(255, 217, 0, 0.3);;
+.embedFull_XyW1ZT, .container_rc97-L { /* Cadre des liens vidéos par exemple */
 
+    border-top: 1px solid rgba(255, 217, 0, 0.3);
+    border-right: 1px solid rgba(255, 217, 0, 0.3);
+    border-bottom: 1px solid rgba(255, 217, 0, 0.3);
+   
 }
+.container_rc97-L {
+        background: var(--reactions-idle);
+}
+.embedFull_XyW1ZT {
+        background: var(--reactions-idle);
+}
+
 .mediaArea_RtjmOP { /* ENCADRÉ DES IMAGES EN FULL VIEW */
     /* border: 1px solid rgba(255, 217, 0, 0.3); */
     box-shadow: /* horizontal */0  /* Vertical */0  /* Blur */4px  /* Radius */2px rgb(88, 233, 4, 0.8);
@@ -939,17 +979,18 @@ mask: linear-gradient(45deg, #000, transparent);
     color: rgba(255, 255, 255, 0.9);
     font-weight: 500;
 }
-#app-mount .reactionEmojiDetailsClickable__5a408, .ctaButton_Gl3WZ2 {
+#app-mount .reactionEmojiDetailsClickable_OU33XG, .ctaButton_Gl3WZ2 {
     background: var(--red-gradient-70);
     /* border: 1px solid rgba(255, 255, 255, 0.2); */
 }
-#app-mount .reactionEmojiDetailsClickable__5a408:hover, .ctaButton_Gl3WZ2:hover {
+#app-mount .reactionEmojiDetailsClickable_OU33XG:hover, .ctaButton_Gl3WZ2:hover {
     background: var(--green-flag-100);
     /* border: 1px solid rgba(255, 255, 255, 0.4);  */
 }
-.reactionEmojiDetailsDivider__5a408 {
+.reactionEmojiDetailsDivider_OU33XG {
     border-color: rgba(255, 255, 255, 0.5);
 }
+
 
 /* ####################################################################################### */
 
@@ -1011,9 +1052,7 @@ mask: linear-gradient(45deg, #000, transparent);
     height: 1px;
     background: var(--notif);
 }
-#app-mount .channelNotice_e2d7b8 { /* LES DIVISEURS EN HAUT DES EVENTS EN COURS */
-    border-bottom:  1px solid orange;
-}
+
 
 /* CATÉGORIES */
 
@@ -1072,14 +1111,20 @@ mask: linear-gradient(45deg, #000, transparent);
 #app-mount .containerDefault_Wx6SnQ .modeUnreadImportant_TNyK-N .link_TNyK-N {
     background: var(--foreground) !important; /* COULEUR DU SALON LORS DE MESSAGES NON LUS */
 }
+
+/* EVENTS - ÉVЀNEMENTS */
+
+#app-mount .channelNotice_hVh8FI { /* LES DIVISEURS EN HAUT DES EVENTS EN COURS */
+    border-bottom:  1px solid orange;
+}
 #app-mount .numberBadge_TNyK-N { /* COULEUR BADGE EVENEMENTS */
     background: darkred;
 }
-.container__0d0f9.containerWithMargin__0d0f9, .channelNotice_e2d7b8 {
+.container__0d0f9.containerWithMargin__0d0f9, .channelNotice_hVh8FI {
     border-bottom-color: orange;
 }
-.channelNotice_e2d7b8 {
-    background: var(--reactions-idle-70);
+.channelNotice_hVh8FI { /* BG EVENT */
+    background: var(--notif-50);
 }
 #app-mount .containerDefault_Wx6SnQ .modeUnreadImportant_TNyK-N:hover .link_TNyK-N, .containerDefault_Wx6SnQ:has(.unreadImportant_TNyK-N) .basicChannelRowLink_TNyK-N:hover {
 
@@ -1430,21 +1475,21 @@ mask: linear-gradient(45deg, #000, transparent);
     margin-left: 2px;
 }
 
-.container_d3846c .container_dca174 { /* TAGS POP UP INFO */
+.container_klbANn .container_Xweo-z { /* TAGS POP UP INFO */
     background: var(--reactions-idle);
 
-    & .defaultColor__5345c { /* GUILD NAME */
+    & .defaultColor_HtJY5C { /* GUILD NAME */
         color: gold !important;
     }
 
-    & .members__6e500, & .body_dca174, .error_dca174 {
+    & .members_E7xgJz, & .body_Xweo-z, .error_Xweo-z {
 
-        & .body-md\/medium_RAOoio {
+        & .body-sm\/normal_RAOoio {
         color: rgba(255, 255, 255) !important;
         }
     }
 
-    & .trait_a2b4d3 {
+    & .trait_vIIln5 {
         border-color: rgba(255, 255, 255, 0.2);
     }
 }
@@ -1495,13 +1540,14 @@ mask: linear-gradient(45deg, #000, transparent);
 
 /* ####################################################################################### */
 
-                                /* BOUTONS EN GÉNÉRAL */
+                                /* BOUTONS | BUTTONS EN GÉNÉRAL */
 
 /* ####################################################################################### */
 
 
 .button_F7qvhY.primary_F7qvhY, /* GENERAL PRIMARY */
-.buttonContainer_dca174 .button_F7qvhY /* BOUTON TAGS POP UP INFO */ {
+.buttonContainer_Xweo-z .button_F7qvhY /* BOUTON TAGS POP UP INFO */,
+.channelNotice_hVh8FI .button_F7qvhY /* BUTTONS EVENTS EN COURS */ {
 
     border-color: color-mix(in srgb, rgba(81, 160, 222) 50%, rgba(198, 198, 198, 0.1));
 	box-shadow: 0 0 6px color-mix(in srgb,  rgba(198, 198, 198) 40%, transparent);
@@ -1516,7 +1562,8 @@ mask: linear-gradient(45deg, #000, transparent);
     }
 }
 
-.button_F7qvhY.secondary_F7qvhY {
+.button_F7qvhY.secondary_F7qvhY, /* Boutons secondaires généraux */
+.lookFilled_9OQtot.colorPrimary_9OQtot /* Boutons secondaires des applis */ {
 
     border-color: color-mix(in srgb, rgba(81, 160, 222) 50%, rgba(198, 198, 198, 0.1));
 	box-shadow: 0 0 6px color-mix(in srgb,  rgba(198, 198, 198) 40%, transparent);
@@ -1531,6 +1578,11 @@ mask: linear-gradient(45deg, #000, transparent);
     }
 }
 
+.lookFilled_9OQtot.colorBrand_9OQtot {
+    background: var(--premium-purple);
+    border-color: color-mix(in srgb, rgb(190, 141, 230) 50%, rgba(198, 198, 198, 0.1));
+	box-shadow: 0 0 6px color-mix(in srgb,  rgba(198, 198, 198) 40%, transparent);
+}
 /* ####################################################################################### */
 
                                     /* OPTIONS */

@@ -174,14 +174,14 @@ mask: linear-gradient(45deg, #000, transparent);
 #app-mount .popoutContainer_j9Vvzj { /* LE POP OUT DES RANGS SPÉCIFIQUES DÉBLOQUÉS AVEC NITRO */
     background: var(--dark-purple);
 }
-#app-mount .popoutContainer_j9Vvzj .ctaButton__8641f { /* BOUTON POP OUT DES RANGS SPÉCIFIQUES DÉBLOQUÉS AVEC NITRO */
+#app-mount .popoutContainer_j9Vvzj .ctaButton_Mel1Ue { /* BOUTON POP OUT DES RANGS SPÉCIFIQUES DÉBLOQUÉS AVEC NITRO */
     background: var(--red-gradient-70);
     box-shadow: 0 0 2px 1px rgba(255, 217, 0, 0.8);
 }
-#app-mount .popoutContainer_j9Vvzj .ctaButton__8641f:hover { /* BOUTON POP OUT DES RANGS SPÉCIFIQUES DÉBLOQUÉS AVEC NITRO HOVER */
+#app-mount .popoutContainer_j9Vvzj .ctaButton_Mel1Ue:hover { /* BOUTON POP OUT DES RANGS SPÉCIFIQUES DÉBLOQUÉS AVEC NITRO HOVER */
     background: var(--green-flag);
 }
-#app-mount .popoutContainer_j9Vvzj .ctaButton__8641f:hover /* .ctaButtonContent__8641f */ .boosterBadge__8641f { /* BOUTON POP OUT DES RANGS SPÉCIFIQUES DÉBLOQUÉS AVEC NITRO HOVER */
+#app-mount .popoutContainer_j9Vvzj .ctaButton_Mel1Ue:hover /* .ctaButtonContent_Mel1Ue */ .boosterBadge_Mel1Ue { /* BOUTON POP OUT DES RANGS SPÉCIFIQUES DÉBLOQUÉS AVEC NITRO HOVER */
     color: rgb(255, 0, 221);
 }
 
@@ -210,7 +210,15 @@ mask: linear-gradient(45deg, #000, transparent);
 [id^=message-accessories] + [class^=buttonContainer] > [class^=buttons] {
     top: -32px !important; 
 }
+.divider_4TfzT5.hasContent_4TfzT5 { /* DIVISEURS DES MESSAGES */
+    background-color: rgba(255, 217, 0, 0.3);
 
+    & .content_4TfzT5 {
+        font-size: 13px;
+        text-shadow: 0 0 1px rgba(252, 248, 4, 0.5);
+        color: rgba(255, 255, 255, 0.8);
+    }
+}
 /* ZOOM AVATAR ON HOVER */
 
 .avatarDecoration_2i8Bfm {
@@ -557,12 +565,8 @@ mask: linear-gradient(45deg, #000, transparent);
     box-shadow: /* horizontal */0  /* Vertical */0  /* Blur */4px  /* Radius */3px rgb(88, 233, 4) !important;
 }
 
-#app-mount .tabularNumbers__4bd52.cooldownText_b21699/* .slowModeIcon_b21699 */ { /* TEXTE DU MODE LENT DES SALONS */
+#app-mount .tabularNumbers_MMUIw6.cooldownText_bbCgC2/* .slowModeIcon_bbCgC2 */ { /* TEXTE DU MODE LENT DES SALONS */
     color: rgb(255, 255, 255) !important;
-
-}
-
-#app-mount .cooldownWrapper_b21699 { /* TEXTE DU MODE LENT DES SALONS */
     margin-top: 8px;
     margin-bottom: 4px;
     padding-left: 3px;
@@ -571,6 +575,8 @@ mask: linear-gradient(45deg, #000, transparent);
     background: var(--red-gradient);
     border-radius: 5px;
 }
+
+
 
 /* APPLI */
 
@@ -603,7 +609,7 @@ mask: linear-gradient(45deg, #000, transparent);
     }
 }
 
-/* BLOCKS - SONDAGES */
+/* BLOCKS - SONDAGES - EMBEDS */
 
 #app-mount .codeContainer_ku1OHH .scrollbarGhostHairline_s8JExU, /* ? */
 .pollContainer_YUQhib, /* Container des sondages */
@@ -627,12 +633,24 @@ mask: linear-gradient(45deg, #000, transparent);
 .embedFull_XyW1ZT { /* Blocks normaux */
         background: var(--reactions-idle);
 }
-.container_rc97-L { /* BLocks des applis */
+.container_rc97-L { /* Blocks des applis */
         background: var(--interface-gradient);
+}
+.container_rc97-L .markup_ku1OHH { /* Couleur des titres des Blocks des applis */
+
+/*     & h3 {
+        color: rgba(255, 255, 255);
+        text-shadow: 0 0 4px rgba(252, 248, 4);
+    } */
+
+    & /* h3, */ strong {
+        color: gold;
+    }
 }
 .select_uFkqU2 { /* Bordure des formulaires déroulants */
     border-color: rgba(255, 255, 255, 0.3);
 }
+
 .mediaArea_RtjmOP { /* ENCADRÉ DES IMAGES EN FULL VIEW */
     /* border: 1px solid rgba(255, 217, 0, 0.3); */
     box-shadow: /* horizontal */0  /* Vertical */0  /* Blur */4px  /* Radius */2px rgb(88, 233, 4, 0.8);
@@ -953,7 +971,7 @@ mask: linear-gradient(45deg, #000, transparent);
 }
 #app-mount .popoutContainer_j9Vvzj .defaultColor_MMUIw6.body-md\/semibold_RAOoio,
 .emojiSection_Gl3WZ2,
-.roleName__8641f { /* NOM DE L'EMOJI DANS LES ENCADRÉS (CLIQUER DESSUS) */
+.roleName_Mel1Ue /* NOM DU ROLE ELECTON HUB */ { /* NOM DE L'EMOJI DANS LES ENCADRÉS (CLIQUER DESSUS) */
 
     color: gold;
 
@@ -1747,6 +1765,15 @@ mask: linear-gradient(45deg, #000, transparent);
     box-shadow: 0 0 2px 1px gold;
     border-radius: 6px;
 }
+
+.headerLabel_kSdzCr { /* Titres des catégories de commandes */
+    font-size: 16px;
+    /* font-weight: 500; */
+}
+.selected_5kcSyE, .selected_5kcSyE:hover, .selected_4cZzdX, .selected_4cZzdX:hover { /* Les icones des commandes */
+    box-shadow: 0 0 3px 2px gold;
+}
+
 #app-mount .channelBottomBarArea_z_gUBg .description_AqTeBa /* DESCRIPTIONS TEXTE */ {
     color: rgba(255, 255, 255, 0.85);
     text-shadow: 0 0 1px rgba(252, 248, 4, 0.7);

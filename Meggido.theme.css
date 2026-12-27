@@ -74,6 +74,8 @@
 
 --primary-button: linear-gradient(var(--gradient-direction), rgb(126, 78, 216), rgb(58, 137, 189));
 
+--interface-gradient: linear-gradient(var(--gradient-direction), rgb(77, 73, 17), rgb(63, 3, 3));
+
 /* TIP: BORDER-COLOR EN MODE GRADIENT : METTER UN ::BEFORE EN UNE COULEUR ET UN ::AFTER AVEC UN AUTRE COULEUR */
 
 /* RENDRE LA BORDURE TRANSPARENTE */
@@ -414,9 +416,14 @@ mask: linear-gradient(45deg, #000, transparent);
     color: white;
 }
 
-#app-mount .emojiItem_6OcK5D.emojiItem_6OcK5D:hover, .emojiItemSelected_6OcK5D { /* PANNEL DES EMOJIS HOVER */
 
+/* PANNEL DES EMOJIS */
+
+#app-mount .emojiItem_mq6_DG.emojiItem_mq6_DG, .emojiItemSelected_mq6_DG, .stickerInspected_URLnu- { /* PANNEL DES EMOJIS HOVER */
+
+    &:hover {
     background: var(--green-flag);
+    }
 }
 
 .separator_f84418, .separator_plpOf8 { /* PANNEL DES EMOJIS SEPARATOR */
@@ -424,24 +431,10 @@ mask: linear-gradient(45deg, #000, transparent);
     background:rgba(255, 255, 255, 0.8);
 }
 
-.navButton_58b0l2 { /* PANNEL DES EMOJIS LES 3 CATÉGORIES */
-
-    &:hover {
-        background: var(--channel-hover);
-    }
-
-    &.navButtonActive_58b0l2 {
-        background: var(--selected);
-        border-color: color-mix(in srgb, rgba(81, 160, 222) 70%, rgba(198, 198, 198, 0.1));
-	    box-shadow: 0 0 6px color-mix(in srgb,  rgba(198, 198, 198) 40%, transparent);
-    }
-
-}
-
-.categorySection_6c9R7U { /* PANNEL DES EMOJIS LES CATÉGORIES */
+.emojiPickerListWrapper_vhuLMo, .listWrapper_bNscaX { /* PANNEL DES EMOJIS LES CATÉGORIES */
 
     background: var(--reactions-idle-50);
-    border-radius: 8px !important;
+    /* border-radius: 8px !important; */
 }
 
 /* BARRE DES ÉMOJI DES MESSAGES */
@@ -619,7 +612,7 @@ mask: linear-gradient(45deg, #000, transparent);
     background: var(--reactions-idle); 
     border: 1px solid rgba(255, 217, 0, 0.3);
 }
-.nonVisualMediaItem_idVBIj .mosaicItem_BwHv05 { /* BLOCK DE PARTAGE CODE DÉROULANT */
+.nonVisualMediaItem_idVBIj .file_-9z-XO { /* BLOCK DE PARTAGE CODE DÉROULANT */
     /* outline: 1px solid rgba(255, 217, 0, 0.3);
     border-radius: 8px; */
     box-shadow: /* horizontal */0  /* Vertical */0  /* Blur */6px  /* Radius */3px rgb(88, 233, 4, 0.7);
@@ -631,13 +624,15 @@ mask: linear-gradient(45deg, #000, transparent);
     border-bottom: 1px solid rgba(255, 217, 0, 0.3);
    
 }
-.container_rc97-L {
+.embedFull_XyW1ZT { /* Blocks normaux */
         background: var(--reactions-idle);
 }
-.embedFull_XyW1ZT {
-        background: var(--reactions-idle);
+.container_rc97-L { /* BLocks des applis */
+        background: var(--interface-gradient);
 }
-
+.select_uFkqU2 { /* Bordure des formulaires déroulants */
+    border-color: rgba(255, 255, 255, 0.3);
+}
 .mediaArea_RtjmOP { /* ENCADRÉ DES IMAGES EN FULL VIEW */
     /* border: 1px solid rgba(255, 217, 0, 0.3); */
     box-shadow: /* horizontal */0  /* Vertical */0  /* Blur */4px  /* Radius */2px rgb(88, 233, 4, 0.8);
@@ -1329,7 +1324,7 @@ mask: linear-gradient(45deg, #000, transparent);
 #app-mount .sidebar_pog62O .privateChannels_u88IQl .interactiveSelected_zln_tS {
     background: var(--selected) !important; /* SALON SELECTIONNÉ */
 }
-#app-mount .sidebar_pog62O .privateChannels_u88IQl .interactiveSelected_zln_tS .nameAndDecorators__20a53, .privateChannels_u88IQl .interactiveSelected_zln_tS .overflow__WDjet {
+#app-mount .sidebar_pog62O .privateChannels_u88IQl .interactiveSelected_zln_tS .nameAndDecorators_TBNqol, .privateChannels_u88IQl .interactiveSelected_zln_tS .overflow__WDjet {
     color: white !important; /* SALON SELECTIONNÉ TEXTE */
 }
 #app-mount .sidebar_pog62O .privateChannels_u88IQl .interactive_zln_tS:hover {
@@ -1349,12 +1344,12 @@ mask: linear-gradient(45deg, #000, transparent);
     border-radius: 5px;
 } /* _972a0d22c8afa7f0-link */
 
-#app-mount .sidebar_pog62O .privateChannels_u88IQl .interactive_zln_tS:has(.highlighted__20a53 ) /* Nouveau message privé */ ,
+#app-mount .sidebar_pog62O .privateChannels_u88IQl .interactive_zln_tS:has(.highlighted_TBNqol ) /* Nouveau message privé */ ,
 .privateChannels_u88IQl .interactive_zln_tS:has(.numberBadge_lMvXrQ) /* AU DESSUS DES MESSAGES PRIVÉS */ {
     background: var(--notif-60);
 }
 
-#app-mount .sidebar_pog62O .privateChannels_u88IQl .interactive_zln_tS:has(.highlighted__20a53 ):hover /* Nouveau message privé HOVER */,
+#app-mount .sidebar_pog62O .privateChannels_u88IQl .interactive_zln_tS:has(.highlighted_TBNqol ):hover /* Nouveau message privé HOVER */,
 .privateChannels_u88IQl .interactive_zln_tS:has(.numberBadge_lMvXrQ):hover /* AU DESSUS DES MESSAGES PRIVÉS */ {
     background: var(--notif) !important;
 }
@@ -1429,21 +1424,29 @@ mask: linear-gradient(45deg, #000, transparent);
     background: var(--notif-80);
     border: 1px transparent;
 }
-#app-mount .container_SOY5H6 .newMessageCount_SOY5H6 { /* NEW MESSAGE ENCADRÉ VERT */
+#app-mount .newMessageCount_SOY5H6 { /* NEW MESSAGE ENCADRÉ VERT */
     background: #369c74;
     border: 3px solid #369c74;
     border-radius: 8px;
     /* animation: pulse 3s infinite; */
     color:rgba(255, 255, 255, 0.7) !important;
 }
-#app-mount .container_SOY5H6 .newMessageCount_SOY5H6:hover { /* New message on HOVER */
+#app-mount .newMessageCount_SOY5H6:hover { /* New message on HOVER */
     background: #10bbad;
     border-color: #10bbad;
     color: darkblue !important;
 }
-#app-mount .container_SOY5H6:has(.newMessageCount_SOY5H6) { /* New message dans les salons de forums*/
+#app-mount .container_x1LvFB:has(.newMessageCount_SOY5H6) { /* New message dans les salons de forums*/
     background: var(--red-gradient-70);
     border: 1px transparent;
+}
+.box_hHhMrs { /* Lancer la convo */
+    background: var(--interface-gradient);
+    box-shadow: 0 0 4px 1px skyblue;
+
+    &:after {
+        border: none;
+    }
 }
 
 /* ####################################################################################### */
@@ -1547,7 +1550,8 @@ mask: linear-gradient(45deg, #000, transparent);
 
 .button_F7qvhY.primary_F7qvhY, /* GENERAL PRIMARY */
 .buttonContainer_Xweo-z .button_F7qvhY /* BOUTON TAGS POP UP INFO */,
-.channelNotice_hVh8FI .button_F7qvhY /* BUTTONS EVENTS EN COURS */ {
+.channelNotice_hVh8FI .button_F7qvhY /* BUTTONS EVENTS EN COURS */,
+.tab_dyDYQj /* Bouton PANNEL EMOJI */ {
 
     border-color: color-mix(in srgb, rgba(81, 160, 222) 50%, rgba(198, 198, 198, 0.1));
 	box-shadow: 0 0 6px color-mix(in srgb,  rgba(198, 198, 198) 40%, transparent);
@@ -1578,7 +1582,8 @@ mask: linear-gradient(45deg, #000, transparent);
     }
 }
 
-.lookFilled_9OQtot.colorBrand_9OQtot {
+.lookFilled_9OQtot.colorBrand_9OQtot, /* Boutons de applis selectionné */
+.tabActive_dyDYQj /* Bouton PANNEL EMOJI sélectionné */ { 
     background: var(--premium-purple);
     border-color: color-mix(in srgb, rgb(190, 141, 230) 50%, rgba(198, 198, 198, 0.1));
 	box-shadow: 0 0 6px color-mix(in srgb,  rgba(198, 198, 198) 40%, transparent);

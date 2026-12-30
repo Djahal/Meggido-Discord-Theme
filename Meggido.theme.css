@@ -108,7 +108,7 @@ mask: linear-gradient(45deg, #000, transparent);
 
 
 /* SCROLL BAR */
-#app-mount ::-webkit-scrollbar-thumb {
+#app-mount div::-webkit-scrollbar-thumb {
     background-color: rgba(255, 166, 0, 0.8);
 }
 
@@ -228,8 +228,8 @@ mask: linear-gradient(45deg, #000, transparent);
     transition: 500ms;
 
     &:hover {
-        width: 80px;
-        height: 80px;
+        width: 85px;
+        height: 85px;
         z-index: 2;
         box-shadow: 0 0 5px 2px gold;
 
@@ -238,16 +238,36 @@ mask: linear-gradient(45deg, #000, transparent);
         }
     }
 }
-
 #app-mount .messageListItem_SY_P2T { /* Couleur des messages HOVER et clic droit */
     
+    border-left: 3px solid rgba(255, 217, 0, 0.5);
+    border-radius: 5px;
+
     &:hover, > .selected_SY_P2T {
 
         background: var(--notif-60);
-        border-radius: 5px;
+        border: none;
 
     }
+
+    &:has(.replying_SY_P2T) {
+        border: none;
+    }
+    &:has(.mentioned_SY_P2T) {
+        border: none;
+    }
+
 }
+
+
+.theme-dark .cozy_2i8Bfm.wrapper_2i8Bfm { /* ESPACEMENT DES MESSAGES */
+    background: rgb(46, 47, 53);
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+.messagesWrapper_8AE1Qq {
+    background: rgba(61, 62, 70, 0.4);
+} 
 #app-mount .reactionMe_MmKct8 /* RÉACTIONS AUX MESSAGES --> SELECTED BY USER */{
     background: var(--green-flag) !important;
     color: rgba(255, 255, 255, 0.9);
@@ -256,7 +276,7 @@ mask: linear-gradient(45deg, #000, transparent);
 }
 #app-mount .reaction_MmKct8 /* REACTIONS FORUM PANEL OUVERT */ , .reactionBtn_MmKct8.forceShow_MmKct8, .addReactButton_HeWz1C /* RÉACTIONS AUX MESSAGES */ {
     background: var(--reactions-idle-50);
-    border: 1px solid rgba(255, 255, 255, 0.2); /* MEILLEURE BORDURE POUR REACTIONS ET BOUTONS */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* MEILLEURE BORDURE POUR REACTIONS ET BOUTONS; Default 0.2 */
 
     &:hover {
         background: var(--green-flag-50);
@@ -283,12 +303,15 @@ mask: linear-gradient(45deg, #000, transparent);
 
 /* MENTIONS */
 
-#app-mount .messageListItem_SY_P2T .mentioned_SY_P2T{ /* Couleur des Mentions */
+#app-mount .messageListItem_SY_P2T .mentioned_SY_P2T, .ephemeral_SY_P2T { /* Couleur des Mentions */
     background: var(--hovered-45);
     border-radius: 5px;
 }
-#app-mount .messageListItem_SY_P2T .mentioned_SY_P2T:hover{ /* Couleur des Mentions dans les messages HOVER */
-    background: var(--hovered-30);
+
+#app-mount .messageListItem_SY_P2T .mentioned_SY_P2T, .ephemeral_SY_P2T { /* Couleur des Mentions dans les messages HOVER */
+    &:hover {
+        background: var(--hovered-30);
+    }
 }
 #app-mount .repliedMessageClickableSpine_2i8Bfm { /* LIEN CLICKABLE SUR UNE MENTION */
     border-color: rgba(255, 255, 255, 0.7);
@@ -1075,6 +1098,7 @@ mask: linear-gradient(45deg, #000, transparent);
 }
 .mainContent_yOdhm_ { /* TITRES DES CATÉGORIES DÉCORATIONS */
     border-left: 3px solid rgb(236, 157, 38);
+    border-radius: 4px;
     background: linear-gradient(to right, rgba(236, 157, 38, 0.2), transparent);
     padding-left: 8px;
     margin-bottom: 10px;
@@ -1194,6 +1218,7 @@ mask: linear-gradient(45deg, #000, transparent);
     color: rgba(255, 255, 255, 0.85);
     text-shadow: 0 0 1px rgba(252, 248, 4, 0.7);
     border-left: 3px solid rgb(236, 157, 38);
+    border-radius: 4px;
     padding: 5px;
     padding-left: 8px;
     background: linear-gradient(to right, rgb(236, 157, 38, 0.2), transparent);
@@ -1401,7 +1426,7 @@ mask: linear-gradient(45deg, #000, transparent);
 
 
 #app-mount .newBadgeWrapper .newBadge /* POP UP D'UN NEW TOPIC CRÉÉ */, /* BADGES SALONS PRIVÉS */
-.badge_c2b88c, .newBadge_x1LvFB /* BADGE DES FORUMS */,
+.badge_c2b88c,
 .badge_c2b88c /* BADGE NEW SALONS PRIVES */,
 /* BADGE DIRECT DES VC */.live_a7acae,
 /* BADGE DANS PROFIL */ .newBadge__17510,

@@ -139,9 +139,9 @@ mask: linear-gradient(45deg, #000, transparent);
     color: lightgreen;
 }
 
-/* Couleur Texte des Tooltips */
+/* COULEUR TEXTE DES TOOLTIPS */
 
-#app-mount .tooltipContent_ZDdyhE .defaultColor_MMUIw6, /* Couleur Texte des Tooltips */
+#app-mount .tooltipContent_ZDdyhE .defaultColor_MMUIw6,
 [class*="tooltip"],
 .guildNameText__-eZlF {
 
@@ -242,11 +242,13 @@ mask: linear-gradient(45deg, #000, transparent);
     
     border-left: 3px solid rgba(255, 217, 0, 0.5);
     border-radius: 5px;
+    /* box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.3); */
+    background: rgb(46, 47, 53, 0.9);
 
     &:hover, > .selected_SY_P2T {
 
         background: var(--notif-60);
-        border: none;
+        /* border: none; */
 
     }
 
@@ -255,13 +257,24 @@ mask: linear-gradient(45deg, #000, transparent);
     }
     &:has(.mentioned_SY_P2T) {
         border: none;
+        background: var(--hovered-50);
+
+        &:hover {
+            background: var(--hovered-30);
+        }
+    }
+    &:has(.ephemeral_SY_P2T) {
+        border: none;
+        background: var(--hovered-45);
+
+        &:hover {
+            background: var(--hovered-30);
+        }
     }
 
 }
 
-
-.theme-dark .cozy_2i8Bfm.wrapper_2i8Bfm { /* ESPACEMENT DES MESSAGES */
-    background: rgb(46, 47, 53);
+.cozy_2i8Bfm.wrapper_2i8Bfm { /* ESPACEMENT DES MESSAGES */
     padding-top: 5px;
     padding-bottom: 5px;
 }
@@ -303,16 +316,6 @@ mask: linear-gradient(45deg, #000, transparent);
 
 /* MENTIONS */
 
-#app-mount .messageListItem_SY_P2T .mentioned_SY_P2T, .ephemeral_SY_P2T { /* Couleur des Mentions */
-    background: var(--hovered-45);
-    border-radius: 5px;
-}
-
-#app-mount .messageListItem_SY_P2T .mentioned_SY_P2T, .ephemeral_SY_P2T { /* Couleur des Mentions dans les messages HOVER */
-    &:hover {
-        background: var(--hovered-30);
-    }
-}
 #app-mount .repliedMessageClickableSpine_2i8Bfm { /* LIEN CLICKABLE SUR UNE MENTION */
     border-color: rgba(255, 255, 255, 0.7);
 }
@@ -1084,7 +1087,7 @@ mask: linear-gradient(45deg, #000, transparent);
     background: var(--selected) !important;
 }
 
-#app-mount .container_eff079:after, .sectionDivider_ysO7Gy, .sectionDivider_u88IQl { /* LES DIVISEURS EN HAUT DES CATÉGORIES */
+#app-mount .container_eff079:after, .sectionDivider_ysO7Gy, .sectionDivider_u88IQl, .separator_6zZYhF /* ADMIN */ { /* LES DIVISEURS EN HAUT DES CATÉGORIES */
     height: 1px;
     background: var(--notif);
 }
@@ -1697,7 +1700,11 @@ mask: linear-gradient(45deg, #000, transparent);
 .sidebar_cR4ic2 { /* Menu à gauche BG */
    background: var(--reactions-idle-70);
 }
-.sectionLabel_cR4ic2 .label_cR4ic2 { /* Catégories, titres */
+
+/* Catégories, titres */
+
+.sectionLabel_cR4ic2 .label_cR4ic2,
+.side_6zZYhF .header_6zZYhF /* ADMIN SERVEUR */ {
 
     margin-bottom: 8px;
     color: rgba(255, 255, 255, 0.9) !important;
@@ -1726,14 +1733,28 @@ mask: linear-gradient(45deg, #000, transparent);
     font-size: 1.25rem;
     /* text-transform: uppercase; */
 }
-.contentHeader_3Rvb29 /* BG du header */ {
+
+.header_6zZYhF .heading-xs\/medium_RAOoio { /* ADMIN */
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-size: 0.9rem;
+}
+
+.contentHeader_3Rvb29 /* BG du header */, 
+.side_6zZYhF .header_6zZYhF /* ADMIN SERVEUR */ {
     background: var(--foreground) !important; 
 }
-.item_xyJHva.active_xyJHva { 
-    background: var(--selected); /* SIDEBAR SELECTIONNÉ */
+
+.item_xyJHva.active_xyJHva,
+.selected_6zZYhF.item_6zZYhF /* ADMIN */ { 
+    background: var(--selected) !important; /* SIDEBAR SELECTIONNÉ */
 }
-#app-mount .item_xyJHva:hover {
+
+#app-mount .item_xyJHva,
+.item_6zZYhF /* ADMIN */ {
+
+    &:hover {
     background: var(--hovered-45); /* SIDEBAR HOVER */
+    }
 }
 #app-mount .section_cR4ic2:not(:has(.profileCustomizationTab_iVwosX)) /* SIDEBAR LES SÉPARATEURS */ {
     border-bottom: 1px solid color-mix(in srgb, red 60%, gold 70%);
